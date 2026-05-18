@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ডিজিটাল মার্কেটিং বাংলাদেশ | শিখি, বাড়াই, এগিয়ে যাই</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #13131a;
+    --surface2: #1c1c28;
+    --accent: #00e5a0;
+    --accent2: #7c5cfc;
+    --accent3: #ff6b6b;
+    --text: #e8e8f0;
+    --muted: #7a7a96;
+    --border: rgba(255,255,255,0.07);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Hind Siliguri', sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(10,10,15,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 40px;
+    height: 64px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px; font-weight: 900;
+    color: var(--accent);
+    letter-spacing: -0.5px;
+  }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a {
+    color: var(--muted); text-decoration: none;
+    font-size: 14px; font-weight: 500;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--text); }
+  .nav-cta {
+    background: var(--accent); color: #0a0a0f;
+    border: none; padding: 8px 20px;
+    border-radius: 6px; font-size: 13px; font-weight: 600;
+    cursor: pointer; font-family: 'Hind Siliguri', sans-serif;
+    transition: opacity 0.2s;
+  }
+  .nav-cta:hover { opacity: 0.85; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 100px 40px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0; z-index: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 70% 40%, rgba(0,229,160,0.07) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 40% at 20% 70%, rgba(124,92,252,0.08) 0%, transparent 60%);
+  }
+  .hero-grid {
+    position: absolute; inset: 0; z-index: 0; opacity: 0.03;
+    background-image: linear-gradient(var(--accent) 1px, transparent 1px),
+      linear-gradient(90deg, var(--accent) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .hero-content { position: relative; z-index: 1; max-width: 700px; }
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(0,229,160,0.1); border: 1px solid rgba(0,229,160,0.25);
+    color: var(--accent); font-size: 12px; font-weight: 600;
+    padding: 5px 14px; border-radius: 20px;
+    margin-bottom: 28px; letter-spacing: 0.5px;
+  }
+  .hero-tag span { width: 6px; height: 6px; background: var(--accent); border-radius: 50%; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(1.4)} }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(40px, 6vw, 72px);
+    font-weight: 900; line-height: 1.1;
+    letter-spacing: -2px; margin-bottom: 24px;
+  }
+  h1 .hl { color: var(--accent); }
+  h1 .hl2 { color: var(--accent2); }
+
+  .hero-sub {
+    font-size: 18px; color: var(--muted);
+    max-width: 520px; margin-bottom: 40px; line-height: 1.7;
+  }
+  .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--accent); color: #0a0a0f;
+    border: none; padding: 14px 28px;
+    border-radius: 8px; font-size: 15px; font-weight: 700;
+    cursor: pointer; font-family: 'Hind Siliguri', sans-serif;
+    transition: all 0.2s;
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,229,160,0.3); }
+  .btn-secondary {
+    background: transparent; color: var(--text);
+    border: 1px solid var(--border); padding: 14px 28px;
+    border-radius: 8px; font-size: 15px; font-weight: 500;
+    cursor: pointer; font-family: 'Hind Siliguri', sans-serif;
+    transition: all 0.2s;
+  }
+  .btn-secondary:hover { border-color: rgba(255,255,255,0.2); background: rgba(255,255,255,0.04); }
+
+  /* STATS BAR */
+  .stats-bar {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 28px 40px;
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+  }
+  .stat { text-align: center; }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px; font-weight: 700;
+    color: var(--accent); display: block;
+  }
+  .stat-label { font-size: 13px; color: var(--muted); margin-top: 2px; }
+
+  /* SECTION STYLES */
+  section { padding: 80px 40px; }
+  .section-label {
+    font-size: 11px; font-weight: 700; letter-spacing: 2px;
+    color: var(--accent); text-transform: uppercase; margin-bottom: 14px;
+  }
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 4vw, 44px);
+    font-weight: 900; letter-spacing: -1px;
+    line-height: 1.15; margin-bottom: 16px;
+  }
+  .section-sub { font-size: 17px; color: var(--muted); max-width: 560px; margin-bottom: 48px; }
+
+  /* POSTS GRID */
+  .posts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 24px;
+  }
+  .post-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px; overflow: hidden;
+    transition: all 0.3s; cursor: pointer;
+  }
+  .post-card:hover { transform: translateY(-4px); border-color: rgba(0,229,160,0.2); }
+  .post-card:hover .post-thumb-inner { transform: scale(1.05); }
+  .post-thumb { height: 180px; overflow: hidden; }
+  .post-thumb-inner {
+    width: 100%; height: 100%;
+    transition: transform 0.4s ease;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 48px;
+  }
+  .t1 { background: linear-gradient(135deg, #0f2027, #203a43, #2c5364); }
+  .t2 { background: linear-gradient(135deg, #1a0533, #2d1b69, #11998e); }
+  .t3 { background: linear-gradient(135deg, #200122, #6f0000, #200122); }
+  .t4 { background: linear-gradient(135deg, #0f0c29, #302b63, #24243e); }
+  .t5 { background: linear-gradient(135deg, #004e92, #000428); }
+  .t6 { background: linear-gradient(135deg, #134e5e, #71b280); }
+
+  .post-body { padding: 20px; }
+  .post-cat {
+    font-size: 11px; font-weight: 700; letter-spacing: 1px;
+    text-transform: uppercase; margin-bottom: 10px;
+    display: inline-block; padding: 3px 10px; border-radius: 4px;
+  }
+  .cat-analytics { background: rgba(0,229,160,0.12); color: var(--accent); }
+  .cat-tracking { background: rgba(124,92,252,0.12); color: var(--accent2); }
+  .cat-seo { background: rgba(255,107,107,0.12); color: var(--accent3); }
+  .cat-social { background: rgba(255,179,0,0.12); color: #ffb300; }
+
+  .post-title {
+    font-size: 18px; font-weight: 700; line-height: 1.4;
+    margin-bottom: 10px; color: var(--text);
+  }
+  .post-excerpt { font-size: 13px; color: var(--muted); line-height: 1.6; margin-bottom: 16px; }
+  .post-meta { display: flex; align-items: center; justify-content: space-between; }
+  .post-date { font-size: 12px; color: var(--muted); }
+  .post-read {
+    font-size: 12px; font-weight: 600; color: var(--accent);
+    text-decoration: none;
+  }
+
+  /* FEATURED POST */
+  .featured-post {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px; overflow: hidden;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 0; margin-bottom: 48px;
+  }
+  .featured-thumb {
+    background: linear-gradient(135deg, #0f2027, #1a3a4a, #00e5a0);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 80px; min-height: 280px;
+  }
+  .featured-body { padding: 36px; display: flex; flex-direction: column; justify-content: center; }
+  .featured-badge {
+    display: inline-block; background: var(--accent);
+    color: #0a0a0f; font-size: 11px; font-weight: 700;
+    padding: 4px 12px; border-radius: 4px;
+    letter-spacing: 1px; margin-bottom: 16px;
+  }
+  .featured-body h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px; font-weight: 900; line-height: 1.3;
+    margin-bottom: 12px; letter-spacing: -0.5px;
+  }
+  .featured-body p { font-size: 14px; color: var(--muted); line-height: 1.7; margin-bottom: 20px; }
+
+  /* NEWSLETTER */
+  .newsletter {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 52px;
+    text-align: center;
+    position: relative; overflow: hidden;
+  }
+  .newsletter::before {
+    content: '';
+    position: absolute; top: -60px; right: -60px;
+    width: 200px; height: 200px;
+    background: radial-gradient(circle, rgba(0,229,160,0.1) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .newsletter h2 { margin-bottom: 12px; }
+  .newsletter p { color: var(--muted); margin-bottom: 32px; }
+  .nl-form { display: flex; gap: 12px; max-width: 480px; margin: 0 auto; }
+  .nl-input {
+    flex: 1; background: var(--surface); border: 1px solid var(--border);
+    border-radius: 8px; padding: 12px 18px;
+    color: var(--text); font-family: 'Hind Siliguri', sans-serif;
+    font-size: 14px; outline: none;
+    transition: border-color 0.2s;
+  }
+  .nl-input:focus { border-color: rgba(0,229,160,0.4); }
+  .nl-input::placeholder { color: var(--muted); }
+  .nl-btn {
+    background: var(--accent); color: #0a0a0f;
+    border: none; padding: 12px 24px;
+    border-radius: 8px; font-size: 14px; font-weight: 700;
+    cursor: pointer; white-space: nowrap;
+    font-family: 'Hind Siliguri', sans-serif;
+    transition: opacity 0.2s;
+  }
+  .nl-btn:hover { opacity: 0.85; }
+
+  /* SIDEBAR LAYOUT */
+  .content-layout { display: grid; grid-template-columns: 1fr 300px; gap: 40px; }
+  .sidebar {}
+  .widget {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 12px; padding: 22px; margin-bottom: 24px;
+  }
+  .widget-title {
+    font-size: 14px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 1px;
+    color: var(--accent); margin-bottom: 18px;
+  }
+  .tag-cloud { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tag {
+    background: var(--surface2); border: 1px solid var(--border);
+    color: var(--muted); font-size: 12px; padding: 5px 12px;
+    border-radius: 20px; cursor: pointer; transition: all 0.2s;
+    font-weight: 500;
+  }
+  .tag:hover { color: var(--accent); border-color: rgba(0,229,160,0.3); }
+  .popular-post { display: flex; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--border); }
+  .popular-post:last-child { border-bottom: none; padding-bottom: 0; }
+  .pop-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px; font-weight: 900; color: var(--border);
+    flex-shrink: 0; width: 30px; line-height: 1;
+  }
+  .pop-title { font-size: 13px; font-weight: 600; line-height: 1.4; margin-bottom: 4px; }
+  .pop-date { font-size: 11px; color: var(--muted); }
+
+  /* FOOTER */
+  footer {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    padding: 48px 40px 28px;
+  }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 40px; }
+  .footer-brand p { font-size: 14px; color: var(--muted); line-height: 1.7; margin-top: 12px; max-width: 260px; }
+  .footer-col h4 { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--accent); margin-bottom: 16px; }
+  .footer-col ul { list-style: none; }
+  .footer-col li { margin-bottom: 10px; }
+  .footer-col a { color: var(--muted); text-decoration: none; font-size: 14px; transition: color 0.2s; }
+  .footer-col a:hover { color: var(--text); }
+  .footer-bottom {
+    border-top: 1px solid var(--border); padding-top: 24px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .footer-bottom p { font-size: 13px; color: var(--muted); }
+
+  /* GA4 NOTICE */
+  .ga4-notice {
+    background: rgba(0,229,160,0.06);
+    border: 1px dashed rgba(0,229,160,0.25);
+    border-radius: 12px; padding: 20px 24px;
+    margin-bottom: 32px; display: flex; gap: 16px; align-items: flex-start;
+  }
+  .ga4-icon { font-size: 24px; flex-shrink: 0; margin-top: 2px; }
+  .ga4-notice h4 { font-size: 14px; font-weight: 700; color: var(--accent); margin-bottom: 6px; }
+  .ga4-notice p { font-size: 13px; color: var(--muted); line-height: 1.6; }
+  .ga4-notice code {
+    background: rgba(0,229,160,0.1); color: var(--accent);
+    padding: 2px 8px; border-radius: 4px; font-size: 12px;
+    font-family: monospace;
+  }
+
+  @media (max-width: 768px) {
+    nav { padding: 0 20px; }
+    .nav-links { display: none; }
+    .hero { padding: 100px 20px 60px; }
+    section { padding: 60px 20px; }
+    .stats-bar { grid-template-columns: repeat(2,1fr); padding: 24px 20px; }
+    .featured-post { grid-template-columns: 1fr; }
+    .featured-thumb { min-height: 200px; }
+    .content-layout { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .nl-form { flex-direction: column; }
+    footer { padding: 40px 20px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">ডিজিমার্কেট</div>
+  <ul class="nav-links">
+    <li><a href="#">হোম</a></li>
+    <li><a href="#">অ্যানালিটিক্স</a></li>
+    <li><a href="#">এসইও</a></li>
+    <li><a href="#">সোশ্যাল মিডিয়া</a></li>
+    <li><a href="#">টুলস</a></li>
+  </ul>
+  <button class="nav-cta">ফ্রি সাবস্ক্রাইব</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-tag"><span></span> বাংলাদেশের #১ ডিজিটাল মার্কেটিং ব্লগ</div>
+    <h1>ডিজিটাল মার্কেটিং<br><span class="hl">শিখুন</span> বাংলায়,<br><span class="hl2">আয় করুন</span> ডলারে</h1>
+    <p class="hero-sub">GA4, Conversion Tracking, SEO — সব কিছু সহজ বাংলায়। প্রতি সপ্তাহে নতুন টিউটোরিয়াল।</p>
+    <div class="hero-btns">
+      <button class="btn-primary">টিউটোরিয়াল দেখুন</button>
+      <button class="btn-secondary">ফ্রি কোর্স শুরু করুন</button>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stat">
+    <span class="stat-num">১২,৪০০+</span>
+    <span class="stat-label">মাসিক পাঠক</span>
+  </div>
+  <div class="stat">
+    <span class="stat-num">৮৫+</span>
+    <span class="stat-label">বাংলা টিউটোরিয়াল</span>
+  </div>
+  <div class="stat">
+    <span class="stat-num">৩,২০০+</span>
+    <span class="stat-label">সক্রিয় শিক্ষার্থী</span>
+  </div>
+  <div class="stat">
+    <span class="stat-num">৯৪%</span>
+    <span class="stat-label">সন্তুষ্ট পাঠক</span>
+  </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<section>
+
+  <!-- GA4 PRACTICE NOTICE -->
+  <div class="ga4-notice">
+    <div class="ga4-icon">📊</div>
+    <div>
+      <h4>GA4 প্র্যাকটিসের জায়গা</h4>
+      <p>এই সাইটে GA4 ট্র্যাকিং কোড যোগ করো। Measurement ID: <code>G-XXXXXXXXXX</code> — এটা তোমার নিজের GA4 Property ID দিয়ে রিপ্লেস করো। তারপর দেখো কীভাবে pageview, scroll, click ইভেন্ট ট্র্যাক হয়।</p>
+    </div>
+  </div>
+
+  <div class="content-layout">
+    <div>
+      <!-- FEATURED -->
+      <div class="section-label">ফিচার্ড আর্টিকেল</div>
+      <div class="featured-post">
+        <div class="featured-thumb">📈</div>
+        <div class="featured-body">
+          <span class="featured-badge">নতুন</span>
+          <h3>Google Analytics 4 দিয়ে E-commerce Conversion Track করার সম্পূর্ণ গাইড</h3>
+          <p>ধাপে ধাপে শিখুন কীভাবে আপনার অনলাইন শপের প্রতিটি অর্ডার, কার্ট অ্যাড এবং চেকআউট ট্র্যাক করবেন GA4-এ।</p>
+          <button class="btn-primary" style="width:fit-content">পুরো গাইড পড়ুন</button>
+        </div>
+      </div>
+
+      <!-- POSTS GRID -->
+      <div class="section-label">সাম্প্রতিক পোস্ট</div>
+      <div class="posts-grid">
+        <div class="post-card">
+          <div class="post-thumb"><div class="post-thumb-inner t1">🎯</div></div>
+          <div class="post-body">
+            <span class="post-cat cat-analytics">অ্যানালিটিক্স</span>
+            <div class="post-title">GA4-এ Custom Event কীভাবে তৈরি করবেন?</div>
+            <div class="post-excerpt">Button click, form submission থেকে শুরু করে যেকোনো user action ট্র্যাক করার পদ্ধতি।</div>
+            <div class="post-meta">
+              <span class="post-date">১৫ মে, ২০২৬</span>
+              <a href="#" class="post-read">পড়ুন →</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="post-card">
+          <div class="post-thumb"><div class="post-thumb-inner t2">🏷️</div></div>
+          <div class="post-body">
+            <span class="post-cat cat-tracking">ট্র্যাকিং</span>
+            <div class="post-title">Google Tag Manager দিয়ে Facebook Pixel সেটআপ</div>
+            <div class="post-excerpt">GTM ব্যবহার করে Facebook Pixel ইনস্টল করুন এবং Conversion API কনফিগার করুন।</div>
+            <div class="post-meta">
+              <span class="post-date">১২ মে, ২০২৬</span>
+              <a href="#" class="post-read">পড়ুন →</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="post-card">
+          <div class="post-thumb"><div class="post-thumb-inner t3">🔍</div></div>
+          <div class="post-body">
+            <span class="post-cat cat-seo">এসইও</span>
+            <div class="post-title">Search Console দিয়ে Keyword Analysis করুন বাংলায়</div>
+            <div class="post-excerpt">কোন keyword-এ আপনার সাইট rank করছে, CTR কত — সব কিছু বিশ্লেষণ করুন।</div>
+            <div class="post-meta">
+              <span class="post-date">১০ মে, ২০২৬</span>
+              <a href="#" class="post-read">পড়ুন →</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="post-card">
+          <div class="post-thumb"><div class="post-thumb-inner t4">📊</div></div>
+          <div class="post-body">
+            <span class="post-cat cat-analytics">অ্যানালিটিক্স</span>
+            <div class="post-title">Looker Studio Dashboard তৈরি করুন — শুরু থেকে শেষ</div>
+            <div class="post-excerpt">GA4 ডেটা দিয়ে প্রফেশনাল রিপোর্ট বানান যা ক্লায়েন্টকে ইমপ্রেস করবে।</div>
+            <div class="post-meta">
+              <span class="post-date">৮ মে, ২০২৬</span>
+              <a href="#" class="post-read">পড়ুন →</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="post-card">
+          <div class="post-thumb"><div class="post-thumb-inner t5">📱</div></div>
+          <div class="post-body">
+            <span class="post-cat cat-social">সোশ্যাল</span>
+            <div class="post-title">Instagram Analytics বোঝার সহজ গাইড ২০২৬</div>
+            <div class="post-excerpt">Reach, Engagement Rate এবং Story Analytics কীভাবে বিশ্লেষণ করবেন জানুন।</div>
+            <div class="post-meta">
+              <span class="post-date">৫ মে, ২০২৬</span>
+              <a href="#" class="post-read">পড়ুন →</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="post-card">
+          <div class="post-thumb"><div class="post-thumb-inner t6">⚡</div></div>
+          <div class="post-body">
+            <span class="post-cat cat-tracking">ট্র্যাকিং</span>
+            <div class="post-title">WordPress-এ WooCommerce Conversion Tracking সেটআপ</div>
+            <div class="post-excerpt">GTM + GA4 দিয়ে WooCommerce-এর প্রতিটি purchase event ট্র্যাক করুন সহজে।</div>
+            <div class="post-meta">
+              <span class="post-date">২ মে, ২০২৬</span>
+              <a href="#" class="post-read">পড়ুন →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+      <div class="widget">
+        <div class="widget-title">জনপ্রিয় পোস্ট</div>
+        <div class="popular-post">
+          <div class="pop-num">01</div>
+          <div>
+            <div class="pop-title">GA4 এর নতুন ইন্টারফেস বোঝার গাইড</div>
+            <div class="pop-date">৪,২০০ ভিউ</div>
+          </div>
+        </div>
+        <div class="popular-post">
+          <div class="pop-num">02</div>
+          <div>
+            <div class="pop-title">GTM দিয়ে Scroll Depth ট্র্যাক করুন</div>
+            <div class="pop-date">৩,১৫০ ভিউ</div>
+          </div>
+        </div>
+        <div class="popular-post">
+          <div class="pop-num">03</div>
+          <div>
+            <div class="pop-title">Conversion Rate কীভাবে বাড়াবেন</div>
+            <div class="pop-date">২,৮৮০ ভিউ</div>
+          </div>
+        </div>
+        <div class="popular-post">
+          <div class="pop-num">04</div>
+          <div>
+            <div class="pop-title">Looker Studio ফ্রি টেমপ্লেট কালেকশন</div>
+            <div class="pop-date">২,৪৪০ ভিউ</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="widget">
+        <div class="widget-title">বিষয় অনুযায়ী</div>
+        <div class="tag-cloud">
+          <span class="tag">GA4</span>
+          <span class="tag">GTM</span>
+          <span class="tag">Conversion</span>
+          <span class="tag">SEO</span>
+          <span class="tag">Looker Studio</span>
+          <span class="tag">Facebook Ads</span>
+          <span class="tag">Google Ads</span>
+          <span class="tag">Heatmap</span>
+          <span class="tag">A/B Testing</span>
+          <span class="tag">SQL</span>
+          <span class="tag">E-commerce</span>
+          <span class="tag">Freelancing</span>
+        </div>
+      </div>
+
+      <div class="widget" style="background: rgba(0,229,160,0.06); border-color: rgba(0,229,160,0.2);">
+        <div class="widget-title">প্র্যাকটিস চেকলিস্ট</div>
+        <div style="font-size:13px; color:var(--muted); line-height:2;">
+          ☐ GA4 Property তৈরি করো<br>
+          ☐ Tracking code যোগ করো<br>
+          ☐ GTM কানেক্ট করো<br>
+          ☐ Goal/Conversion সেট করো<br>
+          ☐ Looker Dashboard বানাও<br>
+          ☐ রিপোর্ট ক্লায়েন্টকে দেখাও
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section style="padding: 0 40px 80px;">
+  <div class="newsletter">
+    <div class="section-label">নিউজলেটার</div>
+    <h2>প্রতি সপ্তাহে নতুন টিপস পান</h2>
+    <p>GA4, GTM আর Conversion Tracking-এর সর্বশেষ টিউটোরিয়াল সরাসরি ইনবক্সে।</p>
+    <div class="nl-form">
+      <input type="email" class="nl-input" placeholder="আপনার ইমেইল দিন...">
+      <button class="nl-btn">সাবস্ক্রাইব</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="nav-logo">ডিজিমার্কেট</div>
+      <p>বাংলাদেশের ডিজিটাল মার্কেটারদের জন্য সেরা বাংলা রিসোর্স। শিখুন, প্র্যাকটিস করুন, আয় করুন।</p>
+    </div>
+    <div class="footer-col">
+      <h4>বিষয়বস্তু</h4>
+      <ul>
+        <li><a href="#">Web Analytics</a></li>
+        <li><a href="#">Conversion Tracking</a></li>
+        <li><a href="#">SEO টিউটোরিয়াল</a></li>
+        <li><a href="#">সোশ্যাল মিডিয়া</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>টুলস</h4>
+      <ul>
+        <li><a href="#">GA4 গাইড</a></li>
+        <li><a href="#">GTM সেটআপ</a></li>
+        <li><a href="#">Looker Studio</a></li>
+        <li><a href="#">Hotjar</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>সম্পর্কে</h4>
+      <ul>
+        <li><a href="#">আমাদের সম্পর্কে</a></li>
+        <li><a href="#">যোগাযোগ</a></li>
+        <li><a href="#">ফ্রিল্যান্সিং টিপস</a></li>
+        <li><a href="#">সাইটম্যাপ</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© ২০২৬ ডিজিমার্কেট। সর্বস্বত্ব সংরক্ষিত।</p>
+    <p style="font-size:12px;">GA4 Tracking ID: <span style="color:var(--accent); font-family:monospace">G-XXXXXXXXXX</span> — এখানে তোমার ID বসাও</p>
+  </div>
+</footer>
+
+</body>
+</html>
